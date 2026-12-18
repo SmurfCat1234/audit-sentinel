@@ -17,7 +17,7 @@ flowchart LR
     A["5 wrong passwords for bob<br/>from 192.0.2.44<br/>in 80 seconds"] -->|"brute_force · HIGH"| B["6th try works:<br/>bob logs in from<br/>that new IP"]
     B -->|"new_ip · MEDIUM"| C["bob gives himself<br/>the admin role"]
     C -->|"privilege_escalation · HIGH"| D(("account<br/>taken over"))
-    style D fill:#ffe0e0,stroke:#d33
+    style D fill:#ffe0e0,stroke:#d33,color:#000
 ```
 
 Each alert on its own could be innocent (a forgotten password, a new laptop). Seen together, in order, they read as an account takeover, which is why the rules keep state per user instead of looking at lines one by one. Meanwhile `carol` also became admin, but an existing admin (`root`) granted it, so that is not flagged.
