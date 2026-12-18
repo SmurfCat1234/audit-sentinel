@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="818" height="268" viewBox="0 0 818 268">
+<rect width="818" height="268" rx="10" fill="#0d1117"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f56"/><circle cx="42" cy="20" r="6" fill="#ffbd2e"/><circle cx="62" cy="20" r="6" fill="#27c93f"/>
+<text x="409.0" y="25" fill="#8b949e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="middle">audit-sentinel on the bundled sample log (JSON alerts shown formatted)</text>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<text x="22" y="66"><tspan x="22.0" fill="#7ee787" font-weight="bold">$ audit-sentinel -in testdata/sample.ndjson -admins root</tspan></text>
+<text x="22" y="88"><tspan x="22.0" fill="#8b949e">skipped line 9: invalid character &#x27;h&#x27; in literal true (expecting &#x27;r&#x27;)</tspan></text>
+<text x="22" y="110"><tspan x="22.0" fill="#8b949e">skipped line 10: missing user</tspan></text>
+<text x="22" y="132"><tspan x="22.0" fill="#c9d1d9"></tspan></text>
+<text x="22" y="154"><tspan x="22.0" fill="#ff7b72" font-weight="bold">[HIGH]</tspan><tspan x="97.6" fill="#ff7b72" font-weight="bold">brute_force</tspan><tspan x="282.4" fill="#c9d1d9">user=bob</tspan><tspan x="366.4" fill="#c9d1d9">5 failed logins within 5m0s (last from 192.0.2.44)</tspan></text>
+<text x="22" y="176"><tspan x="22.0" fill="#e3b341" font-weight="bold">[MEDIUM]</tspan><tspan x="97.6" fill="#e3b341" font-weight="bold">new_ip</tspan><tspan x="282.4" fill="#c9d1d9">user=bob</tspan><tspan x="366.4" fill="#c9d1d9">successful login from new IP 192.0.2.44</tspan></text>
+<text x="22" y="198"><tspan x="22.0" fill="#ff7b72" font-weight="bold">[HIGH]</tspan><tspan x="97.6" fill="#ff7b72" font-weight="bold">privilege_escalation</tspan><tspan x="282.4" fill="#c9d1d9">user=bob</tspan><tspan x="366.4" fill="#c9d1d9">user granted admin to themselves</tspan></text>
+<text x="22" y="220"><tspan x="22.0" fill="#c9d1d9"></tspan></text>
+<text x="22" y="242"><tspan x="22.0" fill="#8b949e">12 events, 3 alerts, 2 bad lines</tspan></text>
+</g></svg>

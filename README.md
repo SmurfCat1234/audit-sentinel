@@ -1,8 +1,26 @@
 # audit-sentinel
 
+[![CI](https://github.com/SmurfCat1234/audit-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/SmurfCat1234/audit-sentinel/actions/workflows/ci.yml)
+
 A small Go service that reads security audit logs and flags suspicious activity.
 
-It takes newline-delimited JSON (NDJSON) events from a file, stdin or HTTP, runs them through stateful detection rules, and writes alerts as NDJSON. It has no dependencies outside the Go standard library.
+**In plain terms:** every company system keeps a log of who logged in, from where, whether it worked, and who changed whose permissions. Nobody can read millions of those lines by hand. audit-sentinel reads them as they arrive and points out the few that look like an attack.
+
+![audit-sentinel catching an attack in the sample log](docs/demo.svg)
+
+## What it caught in the sample log
+
+The bundled [`testdata/sample.ndjson`](testdata/sample.ndjson) has 14 lines: normal activity from `alice` and `carol`, two broken lines, and one attack on `bob`. The tool flags only the attack, step by step:
+
+```mermaid
+flowchart LR
+    A["5 wrong passwords for bob<br/>from 192.0.2.44<br/>in 80 seconds"] -->|"brute_force · HIGH"| B["6th try works:<br/>bob logs in from<br/>that new IP"]
+    B -->|"new_ip · MEDIUM"| C["bob gives himself<br/>the admin role"]
+    C -->|"privilege_escalation · HIGH"| D(("account<br/>taken over"))
+    style D fill:#ffe0e0,stroke:#d33
+```
+
+Each alert on its own could be innocent (a forgotten password, a new laptop). Seen together, in order, they read as an account takeover, which is why the rules keep state per user instead of looking at lines one by one. Meanwhile `carol` also became admin, but an existing admin (`root`) granted it, so that is not flagged.
 
 ## Detection rules
 
@@ -12,7 +30,7 @@ It takes newline-delimited JSON (NDJSON) events from a file, stdin or HTTP, runs
 | `new_ip` | medium | A user logs in successfully from an IP they have never logged in from. A user's first login only sets the baseline. |
 | `privilege_escalation` | high / medium | The `admin` role is granted by someone who is not a known admin. Granting it to yourself is `high`; granting it to someone else is `medium`. Grants by existing admins are normal. |
 
-Running the bundled sample shows all three rules catching one attack chain: a password-guessing burst on `bob`, a successful login from the attacker's IP, then `bob` granting himself admin.
+The raw output is one JSON alert per line, so another tool (a dashboard, a pager, a SIEM) can consume it directly. Lines that can't be used are reported on stderr and skipped:
 
 ```console
 $ go run ./cmd/audit-sentinel -in testdata/sample.ndjson -admins root
