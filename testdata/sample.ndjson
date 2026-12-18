@@ -1,0 +1,14 @@
+{"time":"2026-12-10T09:00:00Z","type":"login","user":"alice","ip":"203.0.113.10","success":true}
+{"time":"2026-12-10T09:05:00Z","type":"login","user":"bob","ip":"198.51.100.7","success":true}
+{"time":"2026-12-10T09:10:00Z","type":"login","user":"bob","ip":"192.0.2.44","success":false}
+{"time":"2026-12-10T09:10:20Z","type":"login","user":"bob","ip":"192.0.2.44","success":false}
+{"time":"2026-12-10T09:10:40Z","type":"login","user":"bob","ip":"192.0.2.44","success":false}
+{"time":"2026-12-10T09:11:00Z","type":"login","user":"bob","ip":"192.0.2.44","success":false}
+{"time":"2026-12-10T09:11:20Z","type":"login","user":"bob","ip":"192.0.2.44","success":false}
+{"time":"2026-12-10T09:11:40Z","type":"login","user":"bob","ip":"192.0.2.44","success":true}
+this line is not json
+{"time":"2026-12-10T09:12:00Z","type":"login","ip":"192.0.2.44","success":true}
+{"time":"2026-12-10T09:15:00Z","type":"role_change","user":"bob","actor":"bob","role":"admin"}
+{"time":"2026-12-10T09:20:00Z","type":"role_change","user":"carol","actor":"root","role":"admin"}
+{"time":"2026-12-10T09:25:00Z","type":"login","user":"alice","ip":"203.0.113.10","success":true}
+{"time":"2026-12-10T09:30:00Z","type":"file_read","user":"alice","ip":"203.0.113.10"}

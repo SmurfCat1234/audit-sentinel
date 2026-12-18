@@ -1,0 +1,6 @@
+/audit-sentinel
+*.exe
+*.test
+*.out
+/notes/
+/resumes/
